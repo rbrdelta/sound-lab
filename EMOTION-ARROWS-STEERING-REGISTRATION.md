@@ -249,7 +249,9 @@ knowledge, not a paper, and not tested on these two models).
     For text, "hear" asks about sound the model was not given. Keeping "hear" for both, so the
     follow-up is identical across sources, is Daniel's call.
   - Each model's own chat format and its default system message, unchanged. The clip goes where each
-    model expects it (Audio Flamingo: words, then audio; Qwen2-Audio: audio, then words).
+    model expects it. *Corrected by Claude, 2026-12-15:* in both models the clip comes before the
+    words. An earlier draft said Audio Flamingo takes the words first; its own input code puts the
+    sound first whatever order is given (checked on its tokenizer files, not on the loaded model).
   - **Decoding:** the same for every run: the model always takes its most likely next word, so each
     input gives one repeatable answer. Up to 100 word pieces (tokens) for the poem and 80 for the
     follow-up (Claude's guesses at the limits).
@@ -606,10 +608,14 @@ Both are Daniel's ideas from 2026-12-14, set aside when he asked to simplify.
 
 ## 17. Not built yet
 
-As of 2026-12-14 the code in this repo covers the hearing tests and the real-music step only. Not yet
-written: the push, text input, saving the ears' inner layers and the projector's output, the poem and
-follow-up generation, the random tone sequences, the assembly of the 138 texts and the no-emotion
-texts, and the rater. No reading has been taken and no poem has been written for this registration.
+As of 2026-12-14 the code in this repo covered the hearing tests and the real-music step only.
+
+*Update, 2026-12-15 (Claude):* the code for this run is written on a separate branch and tested on
+small stand-in models on an ordinary computer: the push, text input, saving every stage, the poem and
+follow-up, the checks, the detectors and the scoring. Not yet done: any run on either real model; the
+choice of rater, which the selection of the 138 texts and the no-emotion texts waits on; and Daniel's
+rating of the random tone sequences. No reading has been taken and no poem has been written for this
+registration.
 
 ## 18. Definition-gate tally (draft)
 
