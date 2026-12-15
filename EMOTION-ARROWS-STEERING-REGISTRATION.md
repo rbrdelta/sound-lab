@@ -551,7 +551,8 @@ Both are Daniel's ideas from 2026-12-14, set aside when he asked to simplify.
 
 ## 16. Not set yet
 
-- **Keep-or-kill criteria.** Daniel writes them before the build starts. They are not written yet.
+- **The numbers behind the keep-or-kill criteria.** Daniel gave the criteria on 2026-12-15 (section
+  19). What "accurately" and "worse than before" are measured against has no words from him yet.
 - **Which model rates the poems, and who the second person rater is.** Chosen when the arrows are
   built (Daniel, 2026-12-03).
 - **Three Claude picks that Daniel has not confirmed.** They stand as the working setting and are open
@@ -588,7 +589,7 @@ texts, and the rater. No reading has been taken and no poem has been written for
 *Claude's count, for Daniel to correct. Each decision counts once. A pick Claude proposed and Daniel
 agreed to is counted as Claude's.*
 
-**Daniel (35):**
+**Daniel (37):**
 - *The design, to 2026-12-03 (25):* the question; existing rated sources over generated ones; text and
   music as the two sources, no voice; the five emotions across both; output as text, judged on
   content; the poem as main task; "tell me what you hear" as the follow-up; naming the emotion out;
@@ -603,6 +604,8 @@ agreed to is counted as Claude's.*
 - *2026-12-10 (1):* the three-way reading of "moved", with the inconclusive middle.
 - *2026-12-14 (3):* limiting the length of both outputs; one layer at a time as a later step; several
   strengths as a later step.
+- *2026-12-15 (2):* the step-back line (section 19); a push that fails while the reading works is a
+  reason to keep digging, not a kill signal.
 
 **Both (half each; 1):** the three steering pairs (Claude suggested the three; happy toward fear was
 Daniel's example, and the loudness reading of the pairs is his).
@@ -626,7 +629,36 @@ Daniel's example, and the loudness reading of the pairs is his).
 **Not counted:** the luck checks and the number of random directions (20) are mechanics of Daniel's
 pass mark. Struck by Daniel: the opposite direction as its own signal; a loudness-and-tempo bar.
 
-**Daniel 35.5, Claude 28.5. Daniel above half.**
+**Daniel 37.5, Claude 28.5. Daniel above half.**
+
+## 19. Keep-or-kill criteria (Daniel, 2026-12-15)
+
+Written before the build starts. They can be changed, and a change is dated here.
+
+**Daniel's words:** "For keep or kill if we cannot accurately identify emotions or conclusively know it
+is NOT emotions and the model does a worse job at detecting the emotions with this than before, then
+we've gone away from the point and need to take a step back. The activation failing when the first two
+phases work is not a kill signal that is a good signal to keep digging"
+
+*Claude's reading of them, for Daniel to correct:*
+
+| What the run shows | What it means |
+|---|---|
+| The reading step fails: the emotions cannot be identified accurately, or the run shows that what is read is not emotion, and the detectors do worse here than before | Step back. Daniel: "we've gone away from the point". |
+| The reading step works, and the push does not move the poem | Keep digging. Daniel: "not a kill signal". |
+| The reading step works, and the push moves the poem | Daniel, 2026-12-07 (section 13): "So then we expand this to a larger data set. We go deeper". |
+
+- "The activation" is read as the push in step 2. "The first two phases" are read as everything before
+  the push: the model takes the input in, and the emotion can be read from its readings.
+- *Claude's link, not Daniel's:* the two later steps in section 15 (one layer at a time, several
+  strengths) are the first places to dig if the push fails.
+- *Not yet set, no words from Daniel:* the number behind "accurately", and what "before" is measured
+  against. *Claude's working reading:* "before" is the real-music step's score for the same model and
+  the same detector on the film-music clips, which this run reads again; "accurately" is the reading
+  score set against the label shuffles of section 12. *Claude's reading of "conclusively NOT
+  emotions":* the checks in this design that bear on it are the control sound, the no-emotion texts,
+  and transfer between text and music. Loudness and tempo stay a caveat with no added check (Daniel,
+  2026-12-08), so this run can weaken that reading but cannot settle it.
 
 ## Approval
 
