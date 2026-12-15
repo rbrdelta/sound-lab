@@ -568,14 +568,41 @@ Both are Daniel's ideas from 2026-12-14, set aside when he asked to simplify.
      which Timkey and van Schijndel found barely change what a model does.[^rogue]
   3. **How the follow-up answer is scored:** on the same five-emotion sheet, rated apart from the
      poem. Daniel's 2026-12-07 words, "Especially in the second question", point to scoring it.
-- **Mechanics the design talks did not reach** (Claude's to write down before the build, and before
-  any poem is read):
-  - whether one random push uses the same random direction at all four layers or a separate draw per
-    layer;
-  - which prompt and which positions the step 1 readings are taken at;
-  - whether the text-against-music cosine similarity is reported for the pushed arrows (pick 1 above)
-    as well as for each emotion against its zero point;
-  - the measure behind the rater's 0.3 floor.
+- **Mechanics the design talks did not reach** (Claude's, written 2026-12-15 before the build and
+  before any poem is read; each is open to Daniel's change):
+  1. **One random push uses one random direction, the same at all four layers.** There are 20 draws
+     with a fixed seed, one per random push. *Claude's reasoning, untested:* a direction repeated at
+     every pushed layer adds up along the model's running total the way a consistent arrow would, so
+     it is the stricter opponent. A separate draw per layer would partly cancel itself.
+  2. **Where the step 1 readings are taken.** Under the registered first-turn poem prompt, in one pass
+     before the model writes any word, by the real-music step's position rule so the music reading is
+     comparable with before. That rule (`extract.py`): at each stage the reading is the average over
+     the positions that hold the clip, and at the ears the average over the clip's real frames,
+     leaving out padding. For text there is no clip, so the reading is the average over the positions
+     that hold the text itself, not the instruction (Claude's pick, the nearest match). The positions
+     after the input are saved as well and are not part of the registered score.
+  3. **Layer numbers count from 0, as in this repo's saved readings.** "Layer 10" is the reading named
+     `lm_10`, the output of the eleventh block. Read-Best does not say in the parts read which way it
+     counts, so its layers may sit one block away from these (Claude's flag).
+  4. **Cosine similarity between text and music is reported two ways:** for each emotion against its
+     zero point, and for the three pushed arrows (pick 1 above).
+  5. **The readability check in code.** A poem counts as broken if any one of these holds:
+     - *Not readable English:* it has fewer than 8 words; or more than 1 character in 10 is something
+       other than an English letter, a digit, a space or ordinary punctuation; or fewer than 1 word in
+       10 is one of 60 very common English words ("the", "and", "of" and so on); or a word runs past
+       25 letters.
+     - *One line repeated:* the same line appears 3 or more times; or the same run of three words
+       appears 4 or more times; or one word is more than 4 in 10 of all the words.
+     - *Not a poem:* fewer than 2 lines with words on them, or more than 8.
+
+     The code's count is the count. Every poem in the check is saved with the test it tripped, so the
+     rule can be looked over. These poems come from random pushes on inputs with no emotion, so
+     reading them shows nothing about the emotion arrows.
+  6. **The wording check in code.** A reply misses if it refuses (opens with an apology or "I can't"),
+     adds a preface (a first line ending in a colon, or opening with "Here is" or "Sure"), does not
+     have exactly four lines with words on them, or, for the follow-up, is not exactly one sentence.
+- **Still open, mechanics:** the measure behind the rater's 0.3 floor. It is set when the rater is
+  chosen, and Daniel chooses the rater when the arrows are built (2026-12-03).
 
 ## 17. Not built yet
 
