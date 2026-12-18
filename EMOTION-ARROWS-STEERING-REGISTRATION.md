@@ -553,6 +553,28 @@ Both are Daniel's ideas from 2026-12-14, set aside when he asked to simplify.
 
 ## 16. Not set yet
 
+**Settled by Daniel on 2026-12-18, reading the draft** (to be folded into the sections above in the
+final pass):
+
+- **The rater is Opus, the same model every time.** Daniel: "You just make sure the same model rates
+  the poems every time. Like Opus is fine, unless you think Sonnet can do it. Actually, no. Keep it at
+  Opus. I want a reasoning model." *Claude's mechanics:* one pinned model version, not a moving alias;
+  the same rater picks the 138 texts and rates every poem; it still has to pass the check against
+  people in section 11.
+- **Keep-or-kill: the last round is the control for step 1.** Daniel: "if the first two steps,
+  building the arrows and then checking, measuring the emotions, if we're doing that more poorly than
+  in the last round, then something's gone wrong, right? Part 2, the activation, is the net new. But
+  if we do part 1 more poorly, then something's gone awry, right? We still do both steps, but we have
+  a control, which is the last time." The numbers behind it are still to be written (section 19).
+- **20 random pushes, and the arrow need not beat all 20.** Daniel: "I'm okay with the 20 number that
+  we set. That's fine. And it doesn't have to beat all 20. But if it beats more than one arrow beats
+  our emotion vector, then that's going to be inconclusive. Yeah, it's just we're not going to know,
+  which is okay." *Claude's reading:* this matches section 12 as written; "the control wins" there
+  carries his plain wording, that we cannot say the emotion steered the model.
+- **The push settings in section 8 stand** ("That's all fine.").
+- **How results are read is revisited at the readout.** Daniel: "We should revisit it after running
+  as part of the readout. That'll be a key step."
+
 - **The numbers behind the keep-or-kill criteria.** Daniel gave the criteria on 2026-12-15 (section
   19). What "accurately" and "worse than before" are measured against has no words from him yet.
 - **Which model rates the poems, and who the second person rater is.** Chosen when the arrows are
