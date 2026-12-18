@@ -574,6 +574,21 @@ final pass):
 - **The push settings in section 8 stand** ("That's all fine.").
 - **How results are read is revisited at the readout.** Daniel: "We should revisit it after running
   as part of the readout. That'll be a key step."
+- **The music control is the random tones plus silence** (replaces "taken as agreed"). Daniel: "we're
+  not using the 15 random clips. So we're going to keep the random notes and silence. Right. We
+  suspect there won't be much difference if we're measuring the right thing. If there's something
+  substantially different, then that might be something we have to tease out or address." And: "We
+  couldn't find a good one, let's just say... I clearly said no to the 15 sort of quote neutral
+  clips. They were not neutral."
+- **Each steering arrow is the target emotion minus the starting one** (was Claude's pick 1 below).
+  Daniel: "you're trying to steer from one to the other. That's fine."
+- **The poem rules and the recognition check are accepted** ("Poem rules recognition. Okay."): the
+  section 8 and 9 picks, the Read-Best recipe, the follow-up rated on the same sheet, and the
+  recognition risk of 2026-11-01 carried back (his check as written, plus a scan of the unpushed
+  poems and sentences for a film, composer or artist name).
+- **Matching last round is a floor, not success.** Daniel: "matching last time doesn't mean that it's
+  success. It just means that, like, if it's doing worse, then there's something wrong with what
+  we're measuring or how we're measuring. So that's not a success measure. That's a floor."
 
 - **The numbers behind the keep-or-kill criteria.** Daniel gave the criteria on 2026-12-15 (section
   19). What "accurately" and "worse than before" are measured against has no words from him yet.
