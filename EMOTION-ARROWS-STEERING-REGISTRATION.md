@@ -589,6 +589,20 @@ final pass):
 - **Matching last round is a floor, not success.** Daniel: "matching last time doesn't mean that it's
   success. It just means that, like, if it's doing worse, then there's something wrong with what
   we're measuring or how we're measuring. So that's not a success measure. That's a floor."
+- **"Accurately" keeps the luck check, and music also has last round as its floor.** Daniel: "for
+  accuracy, we still do the reshuffles. That's fine, and we should beat the luck. We should beat luck
+  99% of the time. Absolutely true. But yes, for the music, we have a defined set, and if we can't beat
+  that, that's clearly a red flag."
+- **One person rates for now: Daniel, and his own reading of emotion is named as an unknown.** Daniel:
+  "let's just say my emotional resonance or my ability to detect emotions is a clear unknown or a
+  clear variable. And we'll find a second person if we have to later. Yeah, as a control."
+- **The 2026-11-30 exploratory numbers go public, framed as what shaped this design.** Daniel: "It can
+  go in as saying, hey, we ran logistic regression instead of a linear subtraction, and it turned out
+  better. And it shaped how we informed this experiment." His words in sections 4 and 13 go public as
+  they are. Before EP03 is published, EP02 gets a 30-minute revision: "the takeaways from episode 2, a
+  lot of them are now null... it's not the same takeaways".
+- **Still open on 2026-12-18:** the text source for tender (GoEmotions for all five, Claude's
+  recommendation, or BRIGHTER with GoEmotions for tender only). Daniel: "everything else is approved."
 
 - **The numbers behind the keep-or-kill criteria.** Daniel gave the criteria on 2026-12-15 (section
   19). What "accurately" and "worse than before" are measured against has no words from him yet.
