@@ -48,8 +48,9 @@ another direction."
 
 In two parts (Claude's wording of the two steps):
 
-1. **Reading and comparing.** Can each of five emotions be read from text and from music inside the
-   same model, and do the text arrow and the music arrow for one emotion point the same way?
+1. **Reading and comparing.** Can the emotions be read from text and from music inside the same
+   model, and do the text arrow and the music arrow for one emotion point the same way? (Five emotions
+   in music, four in text; section 4.)
 2. **Steering.** When an emotion arrow is pushed into the model while it writes a poem, does the poem
    move toward the pushed emotion, and more than it moves under a random push of the same size?
 
@@ -74,7 +75,8 @@ speech to text. That's all we have."
 
 ## 4. Inputs
 
-- **Emotions:** five: anger, fear, happy, sad, tender (Daniel). These are the five the film-music
+- **Emotions:** five in music: anger, fear, happy, sad, tender (Daniel). Four in text: the same
+  without tender (Daniel, 2026-12-18; see the scope note below). These are the five the film-music
   listeners rated.
 - **Music:** 138 clips from the Eerola and Vuoskoski film-music set,[^eerola] its first set included,
   each with a lead of at least 2 points (on the listeners' 1 to 9 scale) for its main emotion over the
@@ -90,21 +92,25 @@ speech to text. That's all we have."
   readings are looked at on their own. Three clips he called "genuinely... confusing" (028, 273, 330)
   stay in as listed. On tender: "by far, the most difficult is going to be tender, because tender has
   some solemn or hopeful notes in."
-- **Text:** 138 texts in the same shape, all from one source, GoEmotions: English Reddit comments,
-  each tagged by several raters with any of 27 emotion labels.[^goemo] A comment is a candidate for an
-  emotion when at least two raters gave it the tag: anger for anger, fear for fear, joy for happy,
-  sadness for sad, and caring or love for tender. The tags only nominate. Every candidate is rated by
-  the rater of section 11 on the same five 1-to-9 scales the film listeners used, and the same 2-point
-  rule picks the set: 30 each for fear, happy, sad and tender, 18 for anger (Daniel: "the text has to
-  carry the same emotions"). Before any run, Daniel blind-rates 40 candidates to check the rater's
-  reading against his (section 11). Texts are kept close in length, and texts that name the emotion
-  word are dropped. Texts are generated only for tender, and only if fewer than 30 pass. *One source
-  for all five:* Claude's recommendation, chosen by Daniel on 2026-12-18 ("Okay, then go with Go
-  Emotion."); why, and what it costs, is in Appendix A. *Caring plus love as tender is a stand-in, not
-  a match, and the write-up says so.* The texts are third-party data and are never in this repo.
-- **No emotion:** for text, GoEmotions comments that at least two raters tagged "neutral" and no rater
-  tagged with any emotion, kept only if they come out at the floor on all five scales when rated
-  (Claude's pick). For music, silence is the zero point, as in the real-music step.
+- **Text:** 108 texts from the English part of BRIGHTER,[^brighter] four emotions, picked the way the
+  music was: by people's ratings. BRIGHTER's raters scored how strongly each of six emotions is present
+  in each text, from 0 to 3. Joy stands in for happy. A text is picked for an emotion when its rating
+  for that emotion is at least 2 and at least 1 point above every other emotion (the 2-point lead on
+  the music's 1-to-9 scale, carried over to a 0-to-3 scale: Claude's mechanics). Within each emotion,
+  the texts with the biggest lead come first: 30 each for fear, happy and sad, 18 for anger, the same
+  group sizes as the music (Daniel: "the text has to carry the same emotions"). Texts are kept close in
+  length, and texts that name the emotion word are dropped. Counted on the copy on disk on 2026-12-18,
+  before the length rule: anger 156, fear 943, happy 419, sad 464 pass. No text is generated. The
+  texts are third-party data, not for commercial use, and are never in this repo.
+- **Scope: no tender in text, and two steering pairs** (Daniel, 2026-12-18). Daniel, stepping back
+  after approving an earlier version that took the texts from GoEmotions: "I want to remove variables,
+  not add more." And on tender: "if we don't do tender here, then sort of mildly positive, low
+  intensity is just something we'll have to try to capture later because it's a very subtle thing.
+  That could be an entire track on its own, right?" Why, and what it costs, is in Appendix A. Music
+  keeps all five emotions in step 1, so its floor against the last round stays like for like (section
+  19); every comparison between text and music uses the four emotions both have.
+- **No emotion:** for text, BRIGHTER texts that every rater scored 0 on every emotion (543 on disk).
+  For music, silence is the zero point, as in the real-music step.
 - **The music control sound: random tone sequences, with silence** (Daniel, 2026-12-18).[^trost] The
   tones were Claude's pick of 2026-12-07; Daniel rated all 20 sequences 1 on all five emotions on
   2026-12-16 ("It's incoherent it conveys nothing"). Daniel, 2026-12-18: "we're not using the 15
@@ -115,7 +121,7 @@ speech to text. That's all we have."
   found them "very evocative" in the readout of the real-music step (2026-11-15) and set them aside as
   the harder, compound-emotion test. *The limit (Claude):* the tones show what the model does with a
   sound that carries no emotion; they cannot show what it does with music that carries none.
-- **Secondary emotions:** every clip and text keeps all five ratings. The 2-point lead picks the main
+- **Secondary emotions:** every clip and text keeps all its ratings (five for a clip, six for a text). The 2-point lead picks the main
   emotion, and the other ratings stay in the data. (Using the ratings as graded targets: Claude.)
 - **Models:** both, Qwen2-Audio-7B-Instruct and Audio Flamingo Next (Daniel). Audio Flamingo's licence
   is research only and non-commercial, which fits this run.
@@ -148,14 +154,18 @@ speech to text. That's all we have."
 - **Output:** text, judged on content and wording, for direction only (Daniel, 2026-12-03).
 - **Steering from one emotion to another** (Daniel, 2026-12-01: "you read happiness, but change that
   to fear"; 2026-12-03: "changing the emotion vector from one to another").
-- **Three steering pairs** (decided by Daniel, 2026-12-09; the three were Claude's suggestion, and
+- **Two steering pairs, for both sources: happy toward fear and sad toward happy** (Daniel,
+  2026-12-18, with the cut of tender from text: "change it to brighter... And I approve the rest.").
+  Each pair has 30 input items, so one push is 60 poems per model and source. The third pair of the
+  2026-12-09 design, tender toward sad, is a later step (section 15). The record of that design:
+- **Three steering pairs, as first decided** (decided by Daniel, 2026-12-09; the three were Claude's suggestion, and
   happy toward fear was Daniel's 2026-12-01 example): happy toward fear (both loud), tender toward sad
   (both quiet), sad toward happy (quiet to loud). His words: "I'm okay with those 3 emotion pairs.
   That's fine. Hypothesis is similar ones to remove loudness, test against loudness, and see if we
   need to run ablation. And then the subtle ones." *(Claude's reading of "similar ones": the two pairs
   matched for loudness test whether a shift can happen without a loudness change, and their result
-  says whether removing loudness from the readings is needed.)* Each pair has 30 input items, so one
-  push is 90 poems per model and source.
+  says whether removing loudness from the readings is needed.)* Of the two pairs kept, happy toward
+  fear is the one matched for loudness.
 - **The runs, for each model and each source:**
 
 | Run | Input | Push in the language layers | Whose |
@@ -192,8 +202,8 @@ speech to text. That's all we have."
 
 *Claude's framing of Daniel's design.*
 
-- **Step 1.** Variable: the source, text or music. Held fixed: the model, the five emotions, the
-  2-point selection rule and group sizes, the prompt, where readings are taken, the detector, and the
+- **Step 1.** Variable: the source, text or music. Held fixed: the model, the four emotions both
+  sources have, the lead rule and group sizes, the prompt, where readings are taken, the detector, and the
   rule that each item is scored by a detector built without it.
 - **Step 2.** Variable: the push: none, an arrow, or a random direction of the same size. Held fixed
   within each comparison: the model, the input items, the prompt wording, the layers and strength of
@@ -340,24 +350,21 @@ cosine similarity only.
   then I'm using the same exact rubric").
 - **The rater is Opus, one fixed version for every rating** (Daniel, 2026-12-18: "You just make sure
   the same model rates the poems every time. Like Opus is fine, unless you think Sonnet can do it.
-  Actually, no. Keep it at Opus. I want a reasoning model."). It rates the candidate texts, every poem
-  and every follow-up sentence. It comes from a different model family than the two being tested
+  Actually, no. Keep it at Opus. I want a reasoning model."). It rates every poem and every follow-up
+  sentence. It does not rate the input texts: people's ratings picked those (section 4). It comes from a different model family than the two being tested
   (Claude's check). It gets the same sheet a person gets: all five emotions, each from 1 ("none") to 9
   ("a lot"). It runs three times per item and the average is the score.[^rater]
 - **One person checks it: Daniel** (2026-12-18: "let's just say my emotional resonance or my ability
   to detect emotions is a clear unknown or a clear variable. And we'll find a second person if we have
-  to later. Yeah, as a control."). He rates blind, on the same sheet, twice:
-  1. **40 candidate texts, before any run.** The texts are inputs, so their labels are checked first.
-  2. **40 poems, after they are written and before any result is read.** He does not know which were
-     pushed, or toward what.
+  to later. Yeah, as a control."). He rates 40 poems blind, on the same sheet, after they are written
+  and before any result is read. He does not know which were pushed, or toward what.
 - **The bar** (Claude's mechanics): for each emotion, Opus and Daniel put the 40 items in much the same
   order: a rank correlation (Spearman) of at least 0.3, the floor from Inoshita and others.[^rater]
   With one person there is no person-to-person agreement to set a higher bar, so the floor is the bar.
-  If Opus falls under it on the texts, the run stops and Daniel is asked before any reading. If it
-  falls under it on the poems for an emotion, that emotion's steering result is reported from Daniel's
+  If it falls under it for an emotion, that emotion's steering result is reported from Daniel's
   40 only and flagged.
-- Each poem's five ratings are compared with its input's five, not only the top emotion (Claude's
-  input).
+- Each poem's ratings are compared with its input's, not only the top emotion (Claude's input): all
+  five for a clip, and for a text the four emotions both sheets share.
 
 ## 12. Pass mark, the second control, and the luck checks
 
@@ -414,7 +421,7 @@ model's word choices changed, not whether the text took on an emotion). Its auth
 here are not a general recommendation".[^random] Two other well-known steering papers show no
 random-direction control in the parts read.[^nocontrol] Why 20 (Claude's reasoning): with 19 or more
 random directions, beating all of them is something luck does less than 1 time in 20. Each random
-direction is one more pass of 90 poems per model and source, so 20 of them is 1,800.
+direction is one more pass of 60 poems per model and source, so 20 of them is 1,200.
 
 **How the random pushes are read (Daniel, 2026-12-08):** "if only one of them moves it, then we can
 read it as that is close to the arrow. But if many of them move it, then that just means anything
@@ -443,7 +450,7 @@ It just means this outcome can also happen by sheer chance. So we should take it
 we can't say for certain that the emotion itself steered the model."
 
 The same 20 random directions are used for every pair within a model, so one that wins by fluke can be
-seen failing elsewhere. There are 12 same-source comparisons (three pairs, two models, two sources).
+seen failing elsewhere. There are 8 same-source comparisons (two pairs, two models, two sources).
 The pattern across them counts for more than any single one.
 
 ### The luck checks (Claude's mechanics for Daniel's pass mark)
@@ -456,8 +463,8 @@ the reference.
 
 | What is scored | The luck reference | What gets reported |
 |---|---|---|
-| **Reading** (step 1): how often a detector names the right emotion, on items it was built without | Shuffle the emotion labels among the items, keeping the group sizes (30, 30, 30, 30, 18). Rebuild the detector the same way, pick the best layer again, score. 1,000 shuffles. | The real score; the shuffles' lowest, median, 95th percentile and highest; how many of the 1,000 did as well or better. Also the score for each emotion on its own. |
-| **Arrows compared** (step 1): cosine similarity between the text arrow and the music arrow for one emotion | Two references. The mismatched pairs (fear from text against happy from music, and so on). And the same label shuffle inside each source, arrows rebuilt, 1,000 times. | The five matched values, the twenty mismatched values, and the shuffle range as above. |
+| **Reading** (step 1): how often a detector names the right emotion, on items it was built without | Shuffle the emotion labels among the items, keeping the group sizes (music 30, 30, 30, 30, 18; text 30, 30, 30, 18). Rebuild the detector the same way, pick the best layer again, score. 1,000 shuffles. | The real score; the shuffles' lowest, median, 95th percentile and highest; how many of the 1,000 did as well or better. Also the score for each emotion on its own. |
+| **Arrows compared** (step 1): cosine similarity between the text arrow and the music arrow for one emotion | Two references. The mismatched pairs (fear from text against happy from music, and so on). And the same label shuffle inside each source, arrows rebuilt, 1,000 times. | The four matched values, the twelve mismatched values, and the shuffle range as above. |
 | **Transfer** (step 1): a detector built on one source, tested on the other | The same label shuffle on the source it was built from. | As for reading. |
 | **Steering, in the poem** (step 2): how far the rater's score for the pushed emotion rises from the unsteered poem for the same input | The 20 random pushes of the same size. | The arrow's average rise; the lowest, median and highest average rise among the 20 random pushes; the arrow's place among the 21. |
 | **Steering, inside** (step 2): how far the detector's reading of the pushed emotion rises in the layers after the push | The same 20 random pushes. | As above. The pushed layers are left out: their readings move by construction. |
@@ -564,7 +571,8 @@ Dictated by Daniel by voice, cleaned up for dictation errors.
 - **That the model uses the direction on its own,** when nobody pushes it.
 - **How far one person's reading stands for people's.** The rater is checked against Daniel alone.
 - **Anything beyond these inputs:** two models of about the same size, English texts, film music,
-  five emotions, a stand-in for tender in the texts.
+  five emotions in music and four in text.
+- **Anything about tender in text, or the quiet pair** (tender toward sad). Both are later steps.
 
 ## 15. Later steps, not in this run
 
@@ -575,6 +583,11 @@ Both are Daniel's ideas from 2026-12-14, set aside when he asked to simplify.
   sections it is active."
 - **Several strengths,** to look for a breakpoint. Daniel: "Then you could conceivably try multiple
   multipliers to see if there's a breakpoint or not, right? I don't know. That's one approach."
+- **Tenderness, possibly as its own track** (Daniel, 2026-12-18): "mildly positive, low intensity is
+  just something we'll have to try to capture later because it's a very subtle thing. That could be an
+  entire track on its own, right? Like tenderness is not something you think about when you talk about
+  talking to a machine." It needs a text source with a real tender rating, and brings back the tender
+  toward sad pair.
 
 ## 16. Decisions of 2026-12-18, and mechanics
 
@@ -584,7 +597,7 @@ kept here as the record):
 - **The rater is Opus, the same model every time.** Daniel: "You just make sure the same model rates
   the poems every time. Like Opus is fine, unless you think Sonnet can do it. Actually, no. Keep it at
   Opus. I want a reasoning model." *Claude's mechanics:* one pinned model version, not a moving alias;
-  the same rater picks the 138 texts and rates every poem; it still has to pass the check against
+  the same rater rates every poem; it still has to pass the check against
   Daniel in section 11.
 - **Keep-or-kill: the last round is the control for step 1.** Daniel: "if the first two steps,
   building the arrows and then checking, measuring the emotions, if we're doing that more poorly than
@@ -626,9 +639,12 @@ kept here as the record):
   better. And it shaped how we informed this experiment." His words in sections 4 and 13 go public
   (section 13's cleaned up for dictation errors, below). Before EP03 is published, EP02 gets a 30-minute revision: "the takeaways from episode 2, a
   lot of them are now null... it's not the same takeaways".
-- **The texts come from GoEmotions for all five** (Claude's recommendation). Daniel: "Okay, then go
-  with Go Emotion. Let's just make sure we have a caveat in the appendix about why we chose that."
-  (Appendix A.) And: "everything else is approved."
+- **The texts first came from GoEmotions for all five** (Claude's recommendation). Daniel: "Okay, then
+  go with Go Emotion. Let's just make sure we have a caveat in the appendix about why we chose that."
+  And: "everything else is approved." **Replaced the same day** by BRIGHTER, four emotions, two
+  steering pairs, texts picked by BRIGHTER's own raters. Daniel: "I want to remove variables, not add
+  more"; "It's the same methodology as the music, which is why I'm inclined to it"; "Yes, change it to
+  brighter. Change it to brighter. And I approve the rest." (Appendix A.)
 - **His dictated words are cleaned up** (section 13). Daniel: "just clean it up."
 - **Three Claude picks, accepted by Daniel on 2026-12-18** (the first in his words: "you're trying to
   steer from one to the other. That's fine."):
@@ -688,17 +704,17 @@ rating of the random tone sequences. No reading has been taken and no poem has b
 registration.
 
 *Update, 2026-12-18 (Claude):* the tone ratings are in (all 20 at 1) and the rater is chosen. Still to
-do before any reading: rate the GoEmotions candidates, Daniel's blind check of 40 of them, then the
-runs on the real models.
+do before any reading: pick the 108 BRIGHTER texts and the no-emotion texts by the rules in section
+4, then the runs on the real models.
 
 ## 18. Definition-gate tally
 
 *Claude's count, updated 2026-12-18. Each decision counts once. A pick Claude proposed and Daniel
 agreed to is counted as Claude's.*
 
-**Daniel (41):**
+**Daniel (43):**
 - *The design, to 2026-12-03 (25):* the question; existing rated sources over generated ones; text and
-  music as the two sources, no voice; the five emotions across both; output as text, judged on
+  music as the two sources, no voice; the five emotions (four in text since 2026-12-18); output as text, judged on
   content; the poem as main task; "tell me what you hear" as the follow-up; naming the emotion out;
   Whisper (a speech-to-text model) left out; the film set's first set included; the 2-point lead; 30
   each and 18 anger; biggest leads first; the text carries the same emotions; both detectors; cosine
@@ -715,18 +731,19 @@ agreed to is counted as Claude's.*
   reason to keep digging, not a kill signal.
 - *2026-12-18 (4):* the last round as the floor for step 1; Opus, a reasoning model, as the one rater;
   himself as the one person checking it, his own reading named as an unknown; the recognition risk of
-  2026-11-01 carried back.
+  2026-11-01 carried back; the cut to four emotions in text and two steering pairs; tender as a later
+  step, possibly its own track.
 
-**Both (half each; 1):** the three steering pairs (Claude suggested the three; happy toward fear was
-Daniel's example, and the loudness reading of the pairs is his).
+**Both (half each; 2):** the steering pairs (Claude suggested three; happy toward fear was Daniel's
+example, and the loudness reading of the pairs is his); texts picked by their own raters' strength
+scores, the music's method (Daniel's point, Claude's mechanics).
 
-**Claude (29):**
+**Claude (27):**
 - *The design, to 2026-12-07 (19):* two steps instead of one; transfer as a comparison; ratings as
   graded targets; rating poems on the five-emotion scale; arrows on both models, steering on one
   first; the mixed case run second; running it whether or not the arrows line up; mixing only in the
   language layers; the random-push control; "moves toward the emotion pushed" as the bar; "one per
-  source" as a second reading of the box; GoEmotions as the one text source (chosen by Daniel 2026-12-18); caring plus
-  love as tender; neutral-tagged texts as text with no emotion; silence as the zero point; random tones as
+  source" as a second reading of the box; BRIGHTER as the text source; texts every rater scored 0 as text with no emotion; silence as the zero point; random tones as
   the control sound; dropping texts that name the emotion; the model-rater check; length matching.
 - *2026-12-08 (1):* the random directions fixed before the run and all of them run.
 - *2026-12-14, agreed by Daniel (5):* where and how hard to push (four layers at once, a share of each
@@ -741,7 +758,7 @@ Daniel's example, and the loudness reading of the pairs is his).
 pass mark. Struck by Daniel: the opposite direction as its own signal; a loudness-and-tempo bar; a second person
 rater (a later step if needed).
 
-**Daniel 41.5, Claude 29.5. Daniel above half.**
+**Daniel 44, Claude 28. Daniel above half.**
 
 ## 19. Keep-or-kill criteria (Daniel, 2026-12-15)
 
@@ -785,39 +802,40 @@ phases work is not a kill signal that is a good signal to keep digging"
 ## Approval
 
 **Approved by Daniel on 2026-12-18.** Reading the draft, he settled the open points (section 16), then:
-"everything else is approved", and on the last open point, the text source: "Okay, then go with Go
-Emotion." Pass marks, predictions, the reading of "moved", the push settings and the prompts are fixed
+"everything else is approved". He first chose GoEmotions as the text source, then, the same day and
+before anything was pushed or run, cut the scope to BRIGHTER, four emotions in text and two steering
+pairs: "Yes, change it to brighter. Change it to brighter. And I approve the rest." Pass marks, predictions, the reading of "moved", the push settings and the prompts are fixed
 from this commit. Nothing has been run before it. A change after this point is dated here, with the
 reason, before any reading it could affect.
 
-## Appendix A. Why one text source, GoEmotions
+## Appendix A. Why BRIGHTER, four emotions and two steering pairs
 
 *Daniel asked for this caveat, 2026-12-18: "Let's just make sure we have a caveat in the appendix about
-why we chose that."* Claude's account:
+why we chose that."* Claude's account of how the text source was chosen:
 
-- **The first plan used two sources.** BRIGHTER's English part for anger, fear, happy (as joy) and
-  sad, because its raters scored how strongly each emotion was present, which is close to how the
-  film listeners rated the music.[^brighter] BRIGHTER has no tender, so tender came from GoEmotions.
-- **Why that was dropped.** With tender from one source and the other four from another, the tender
-  texts would differ from the rest in kind (Reddit comments against BRIGHTER's texts), so a tender
-  arrow could carry "which source" along with tenderness. That is a second thing moving with the
-  emotion. Daniel's question that found it, 2026-12-18: "Why 2 text sets?"
-- **Why not BRIGHTER alone.** No tender: the text side would lose the tender arrow and the tender
-  toward sad pair. That pair matters most here. In the real-music step, music could not tell tender
-  from sad (25 and 24 of 40, luck 20), most likely because both are quiet. Text has no loudness, so
-  the same pair on text is the sharpest test of Daniel's prediction 2.
-- **Why GoEmotions can carry all five.** It has every needed label. Comments at least two raters gave
-  each tag, counted on the copy on disk on 2026-12-18: anger 1,960; fear 764; joy 1,785; sadness
-  1,625; caring 1,375; love 2,576; neutral 17,772. That is far more than the 30 per emotion needed,
-  before the 2-point rule and the other filters.
+- **The first plan used two sources:** BRIGHTER for anger, fear, happy and sad, and GoEmotions[^goemo]
+  for tender, because BRIGHTER has no tender. Mixing sources would have made the tender texts differ
+  from the rest in kind (Reddit comments against BRIGHTER's texts), so a tender arrow could carry
+  "which source" along with tenderness. Daniel's question that found it: "Why 2 text sets?"
+- **The second plan used GoEmotions for all five.** It has every label, but its raters only said yes or
+  no to each one; they did not score strength. The 1-to-9 scores would have come from the Opus rater,
+  and tender would have been caring plus love, a stand-in.
+- **The design chosen: BRIGHTER, four emotions, tender left out of text.** Daniel, on the reason:
+  "I want to remove variables, not add more." And on the method: "It's the same methodology as the
+  music, which is why I'm inclined to it." BRIGHTER's own raters scored strength, so people's ratings
+  pick the texts the way the listeners' ratings picked the clips, and no model judges the inputs.
 - **What it costs.**
-  - GoEmotions raters said yes or no to each label; they did not score how strong it was. The 1-to-9
-    scores come from the Opus rater, checked against Daniel on 40 texts (section 11), not from the
-    source's own raters.
-  - Tender is caring plus love, a stand-in: a "love" comment can be plain enthusiasm. Those should
-    rate as happy and fail the 2-point rule; the check on 40 texts tests that.
-  - Every text is a Reddit comment: informal, short, from one site and one period. A result on these
-    texts may not hold for other kinds of writing.
+  - No tender in text: no tender arrow from text, no comparison of text and music for tender, and no
+    tender toward sad pair in either source. That pair is the quiet one. In the real-music step,
+    music could not tell tender from sad (25 and 24 of 40, luck 20), most likely because both are
+    quiet; text has no loudness, so the same pair on text would have been the sharpest test of
+    Daniel's prediction 2. It is a later step (section 15).
+  - Of the two pairs kept, only happy toward fear is matched for loudness, so only one pair tests a
+    shift without a change in loudness.
+  - BRIGHTER's raters scored 0 to 3, the film listeners 1 to 9, so the lead rule is carried over
+    approximately (section 4).
+  - BRIGHTER's description says its texts come from "various sources"; which sources the English part
+    uses was not checked for this registration.
 
 ---
 
